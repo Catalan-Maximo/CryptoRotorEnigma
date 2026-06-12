@@ -1,0 +1,140 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════
+   ENIGMA WEHRMACHT — Design System
+   ═══════════════════════════════════════════════════ */
+
+:root {
+  /* Wood palette */
+  --wood-light: #5a3822;
+  --wood-mid: #3d2518;
+  --wood-dark: #24150f;
+  --wood-edge: #1a0f09;
+
+  /* Brass / Metal */
+  --brass-light: #c8a35a;
+  --brass-mid: #b98d3d;
+  --brass-dark: #8a6a2f;
+  --metal-dark: #1a1815;
+  --metal-plate: #1c1a17;
+
+  /* Ivory / Bakelite */
+  --ivory: #f0e7d3;
+  --ivory-dim: #c8bfa8;
+  --bakelite: #1e1a16;
+
+  /* Accent */
+  --glow-amber: #ffb300;
+  --glow-warm: #ffc107;
+  --deep-black: #0a0908;
+
+  /* Typography */
+  font-family: 'Courier Prime', ui-monospace, monospace;
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background-color: #0f0c09;
+}
+
+body {
+  color: #e2e8f0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ─── Typography Classes ─── */
+.font-cinzel {
+  font-family: 'Cinzel', 'Times New Roman', serif;
+}
+
+.font-playfair {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.font-typewriter {
+  font-family: 'Special Elite', Courier, monospace;
+}
+
+.font-serif {
+  font-family: 'Cinzel', 'Playfair Display', Georgia, serif;
+}
+
+/* ─── Enigma Wooden Case ─── */
+.enigma-case {
+  background:
+    linear-gradient(135deg, #3d2518 0%, #5a3822 15%, #4a2d19 30%, #3d2518 50%, #4a2d19 70%, #5a3822 85%, #3d2518 100%);
+  border: 6px solid #2a1810;
+  border-top-width: 7px;
+  border-bottom-width: 10px;
+  border-radius: 10px;
+  box-shadow:
+    /* Outer drop shadow (depth on table) */
+    0 20px 60px rgba(0,0,0,0.9),
+    0 8px 25px rgba(0,0,0,0.7),
+    /* Inner edge highlight (varnish reflection) */
+    inset 0 1px 0 rgba(255,255,255,0.08),
+    inset 0 -2px 0 rgba(0,0,0,0.5),
+    /* Varnish sheen */
+    inset 0 0 40px rgba(90,56,34,0.3);
+  position: relative;
+}
+
+/* Wood grain texture overlay */
+.enigma-case::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  background:
+    repeating-linear-gradient(
+      87deg,
+      transparent 0px,
+      transparent 3px,
+      rgba(0,0,0,0.03) 3px,
+      rgba(0,0,0,0.03) 4px
+    );
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Metal Chassis Interior ─── */
+.metal-chassis {
+  background:
+    radial-gradient(ellipse at 50% 0%, #201d1a 0%, #151311 60%, #0f0d0b 100%);
+  border: 1px solid #2a2520;
+  border-radius: 6px;
+  box-shadow:
+    inset 0 2px 8px rgba(0,0,0,0.8),
+    inset 0 -1px 0 rgba(255,255,255,0.03),
+    0 0 0 1px #1a1714;
+  position: relative;
+  z-index: 1;
+}
+
+/* ─── Custom Scrollbars (Technical Panel) ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #13110f;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2b2521;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4a3e36;
+}
+
+/* Paper ribbon selection styling */
+.select-all {
+  user-select: all;
+}
